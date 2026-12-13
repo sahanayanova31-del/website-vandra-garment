@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Vandra Garment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #222; line-height: 1.6; }
+    header { background: #1e3a8a; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    .slogan { font-size: 0.9rem; opacity: 0.85; }
+    nav a { color: #fff; text-decoration: none; margin-left: 16px; }
+    nav a:hover { text-decoration: underline; }
+    section { padding: 48px 24px; max-width: 1000px; margin: auto; }
+    h2 { margin-bottom: 16px; color: #1e3a8a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; background: #fff; }
+    .card img { width: 100%; border-radius: 8px; }
+    .price { color: #b91c1c; font-weight: bold; }
+    .promo { background: #fef3c7; max-width: none; }
+    .promo-inner { max-width: 1000px; margin: auto; }
+    .news-item { border-bottom: 1px solid #eee; padding: 16px 0; }
+    form input, form textarea { width: 100%; padding: 10px; margin: 6px 0 12px; }
+    form button { padding: 10px 20px; background: #1e3a8a; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    #pesan { color: green; margin-top: 10px; }
+    footer { background: #111; color: #ccc; text-align: center; padding: 20px; }
+    @media (max-width: 600px) { nav a { margin: 0 12px 0 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="logo">PT Vandra Garment</div>
+      <div class="slogan">Produksi Garmen Berkualitas</div>
+    </div>
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#produk">Produk</a>
+      <a href="#promo">Promo</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+  <section id="tentang">
+    <h2>Tentang Kami</h2>
+    <h3>Visi</h3>
+    <p>Menjadi perusahaan garment terpercaya dan go global.</p>
+    <h3>Misi</h3>
+    <ul>
+      <li>Menghasilkan produk berkualitas</li>
+      <li>Memberdayakan penjahit lokal</li>
+      <li>Memberikan pelayanan cepat dan amanah</li>
+    </ul>
+    <h3>Profil Pemilik</h3>
+    <p>PT Vandra Garment dipimpin oleh Nadya Nova Sahanaya sebagai Direktur Utama. Beliau memimpin perusahaan dengan komitmen pada kualitas jahitan, pelayanan cepat, dan amanah.</p>
+    <h3>Profil Perusahaan</h3>
+    <p>PT Vandra Garment adalah perusahaan garment yang memproduksi kaos, kemeja, hoodie dan seragam dengan kualitas terbaik. Keunggulan kami: jahitan detail, rapi dan presisi, menggunakan kain pilihan yang nyaman, awet dan ramah di kulit, harga kompetitif dengan pengerjaan tepat waktu sesuai perjanjian, dan desain dapat disesuaikan sesuai kebutuhan dan identitas brand Anda.</p>
+  </section>
+  <section id="produk">
+    <h2>Produk</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://placehold.co/600x400?text=Kaos+Vandra" alt="Kaos">
+        <h3>Kaos</h3>
+        <p><strong>Spesifikasi:</strong> Bahan katun pilihan, nyaman, jahitan rapi dan presisi, bisa custom desain.</p>
+        <p class="price">Harga: Rp 50.000</p>
+      </div>
+      <div class="card">
+        <img src="https://placehold.co/600x400?text=Kemeja+Vandra" alt="Kemeja">
+        <h3>Kemeja</h3>
+        <p><strong>Spesifikasi:</strong> Bahan berkualitas, nyaman dipakai, jahitan detail rapi, bisa custom desain.</p>
+        <p class="price">Harga: Rp 120.000</p>
+      </div>
+    </div>
+  </section>
+  <section id="promo" class="promo">
+    <div class="promo-inner">
+      <h2>Paket Promo</h2>
+      <p>Promo akan segera hadir</p>
+    </div>
+  </section>
+  <section id="news">
+    <h2>News</h2>
+    <div class="news-item">
+      <h3>PT Vandra Garment Hadirkan Layanan Custom Desain</h3>
+      <p>PT Vandra Garment kini melayani pemesanan kaos, kemeja, hoodie dan seragam dengan desain custom sesuai kebutuhan dan identitas brand pelanggan. Dengan jahitan rapi dan bahan berkualitas, kami siap mengerjakan pesanan dengan harga bersaing dan tepat waktu.</p>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Jl. Raya Kresek No.15 A-B, RT.1/RW.12, Duri Kosambi, Kecamatan Cengkareng, Kota Jakarta Barat 11750 | Telp: (021) 29405778 | Email: Sahanayanova@gmail.com | Website: www.gemilangjaya.com</p>
+    <br>
+    <form id="formKontak">
+      <input type="text" id="nama" placeholder="Nama lengkap" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <textarea id="pesanUser" rows="4" placeholder="Tulis pesanmu" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <p id="pesan"></p>
+  </section>
+  <footer>&copy; 2026 PT Vandra Garment</footer>
+  <script>
+    document.getElementById('formKontak').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      document.getElementById('pesan').textContent = 'Terima kasih, ' + nama + '! Pesanmu sudah kami terima.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
