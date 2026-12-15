@@ -1,112 +1,404 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PT Vandra Garment</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; color: #222; line-height: 1.6; }
-    header { background: #1e3a8a; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .logo { font-size: 1.5rem; font-weight: bold; }
-    .slogan { font-size: 0.9rem; opacity: 0.85; }
-    nav a { color: #fff; text-decoration: none; margin-left: 16px; }
-    nav a:hover { text-decoration: underline; }
-    section { padding: 48px 24px; max-width: 1000px; margin: auto; }
-    h2 { margin-bottom: 16px; color: #1e3a8a; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; background: #fff; }
-    .card img { width: 100%; border-radius: 8px; }
-    .price { color: #b91c1c; font-weight: bold; }
-    .promo { background: #fef3c7; max-width: none; }
-    .promo-inner { max-width: 1000px; margin: auto; }
-    .news-item { border-bottom: 1px solid #eee; padding: 16px 0; }
-    form input, form textarea { width: 100%; padding: 10px; margin: 6px 0 12px; }
-    form button { padding: 10px 20px; background: #1e3a8a; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
-    #pesan { color: green; margin-top: 10px; }
-    footer { background: #111; color: #ccc; text-align: center; padding: 20px; }
-    @media (max-width: 600px) { nav a { margin: 0 12px 0 0; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Vandra Garment</title>
+<style>
+:root{--hijau:#1f6b45;--hijau-tua:#14452d;--hijau-muda:#e6f2ec;--teks:#1d2a24;--abu:#5b6b63;--putih:#fff;--garis:#d5e3db}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Segoe UI,Roboto,Arial,sans-serif;color:var(--teks);background:#f7faf8;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* Header */
+.top{background:var(--hijau-tua);color:var(--putih);padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:8px;background:var(--putih);display:grid;place-items:center}
+.logo svg{width:30px;height:30px}
+.brand h1{font-size:1.25rem;line-height:1.2}
+.brand p{font-size:.85rem;opacity:.85}
+/* Nav */
+nav{background:var(--hijau);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;padding:10px 0;cursor:pointer}
+.menu{display:flex;list-style:none}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:block;color:#fff;background:none;border:0;font:inherit;padding:14px 18px;cursor:pointer}
+.menu>li>a:hover,.menu>li>button:hover{background:var(--hijau-tua)}
+.sub{display:none;position:absolute;left:0;top:100%;min-width:200px;background:#fff;list-style:none;box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:0 0 8px 8px}
+.sub a{display:block;padding:11px 16px;color:var(--teks)}
+.sub a:hover{background:var(--hijau-muda)}
+.menu>li:hover .sub,.menu>li.buka .sub{display:block}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;padding:64px 0}
+.hero h2{font-size:clamp(1.6rem,4vw,2.5rem);max-width:640px;line-height:1.25}
+.hero p{margin-top:14px;max-width:560px;opacity:.92}
+.btn{display:inline-block;margin-top:24px;background:#fff;color:var(--hijau-tua);font-weight:600;padding:12px 24px;border-radius:8px;border:0;cursor:pointer;font-size:1rem}
+.btn.solid{background:var(--hijau);color:#fff}
+.btn:hover{opacity:.9}
+/* Section */
+section{padding:56px 0}
+section:nth-of-type(even){background:var(--putih)}
+h2.judul{font-size:1.7rem;color:var(--hijau-tua);margin-bottom:8px}
+.garis{width:56px;height:4px;background:var(--hijau);border-radius:2px;margin-bottom:28px}
+h3{color:var(--hijau);margin-bottom:10px;font-size:1.2rem}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:24px}
+.kartu ul{padding-left:20px}
+.kartu li{margin:6px 0}
+.ph{color:#a35b00;font-weight:600}
+.unggulan{display:grid;gap:16px;grid-template-columns:repeat(2,1fr);margin-top:24px}
+.unggulan div{background:var(--hijau-muda);border-radius:10px;padding:16px}
+.unggulan strong{display:block;color:var(--hijau-tua)}
+/* Produk */
+.produk svg,.news svg,.produk img,.news img{width:100%;display:block;border-radius:12px 12px 0 0}
+.produk .kartu,.news .kartu{padding:0;overflow:hidden}
+.isi{padding:20px}
+.harga{font-size:1.25rem;font-weight:700;color:var(--hijau);margin-top:12px}
+.produk svg{height:auto}
+.warna-wrap{margin-top:12px;font-size:.9rem}
+.warna{display:inline-flex;align-items:center;gap:6px;margin:6px 12px 0 0}
+.warna i{width:16px;height:16px;border-radius:50%;border:1px solid #9aa3a0;display:inline-block}
+/* Promo */
+.promo-kosong{text-align:center;padding:32px;border:2px dashed var(--garis);border-radius:12px;color:var(--abu)}
+/* Form */
+form{max-width:560px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid #b9cbc1;border-radius:8px;font:inherit}
+input.salah,textarea.salah{border-color:#c0392b}
+.err{color:#c0392b;font-size:.85rem;min-height:1.2em}
+.sukses{display:none;margin-top:16px;padding:14px;background:var(--hijau-muda);border-left:4px solid var(--hijau);border-radius:6px;color:var(--hijau-tua)}
+.kontak-info p{margin:8px 0}
+footer{background:var(--hijau-tua);color:#fff;text-align:center;padding:22px 0;font-size:.9rem}
+/* Mobile */
+@media(max-width:760px){
+ .burger{display:block}
+ nav .wrap{flex-wrap:wrap}
+ .menu{display:none;flex-direction:column;width:100%}
+ .menu.buka{display:flex}
+ .sub{position:static;box-shadow:none;border-radius:0;background:var(--hijau-tua)}
+ .sub a{color:#fff;padding-left:32px}
+ .sub a:hover{background:#0f3622}
+ .g2,.g3,.unggulan{grid-template-columns:1fr}
+ .hero{padding:44px 0}
+ section{padding:40px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="logo">PT Vandra Garment</div>
-      <div class="slogan">Produksi Garmen Berkualitas</div>
+
+<header class="top">
+ <div class="wrap brand">
+  <div class="logo" aria-hidden="true">
+   <svg viewBox="0 0 32 32" fill="#1f6b45"><rect x="3" y="14" width="6" height="15"/><rect x="11" y="6" width="6" height="23"/><rect x="19" y="10" width="6" height="19"/><rect x="2" y="29" width="28" height="2"/></svg>
+  </div>
+  <div>
+   <h1>PT Vandra Garment</h1>
+   <p>Jahitan Rapi, Kualitas Terpercaya</p>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Navigasi utama">
+ <div class="wrap">
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <ul class="menu" id="menu">
+   <li class="dd">
+    <button type="button" aria-haspopup="true">Tentang ▾</button>
+    <ul class="sub">
+     <li><a href="#visi">Visi</a></li>
+     <li><a href="#misi">Misi</a></li>
+     <li><a href="#pemilik">Profil Pemilik</a></li>
+     <li><a href="#perusahaan">Profil Perusahaan</a></li>
+    </ul>
+   </li>
+   <li><a href="#produk">Produk</a></li>
+   <li class="dd">
+    <button type="button" aria-haspopup="true">Promo ▾</button>
+    <ul class="sub">
+     <li><a href="#promo">Paket Promo</a></li>
+    </ul>
+   </li>
+   <li><a href="#news">News</a></li>
+   <li><a href="#contact">Contact Us</a></li>
+  </ul>
+ </div>
+</nav>
+
+<main>
+ <div class="hero">
+  <div class="wrap">
+   <h2>Garment berkualitas untuk kaos, kemeja, hoodie, dan seragam Anda</h2>
+   <p>Jahitan rapi, bahan nyaman, harga bersaing, dan desain bisa disesuaikan dengan identitas brand Anda.</p>
+   <a class="btn" href="#contact">Hubungi Kami</a>
+  </div>
+ </div>
+
+ <!-- TENTANG -->
+ <section id="tentang">
+  <div class="wrap">
+   <h2 class="judul">Tentang Kami</h2>
+   <div class="garis"></div>
+   <div class="grid g2">
+    <div class="kartu" id="visi">
+     <h3>Visi</h3>
+     <p>Menjadi perusahaan garment terpercaya dan go global.</p>
     </div>
-    <nav>
-      <a href="#tentang">Tentang</a>
-      <a href="#produk">Produk</a>
-      <a href="#promo">Promo</a>
-      <a href="#news">News</a>
-      <a href="#contact">Contact Us</a>
-    </nav>
-  </header>
-  <section id="tentang">
-    <h2>Tentang Kami</h2>
-    <h3>Visi</h3>
-    <p>Menjadi perusahaan garment terpercaya dan go global.</p>
-    <h3>Misi</h3>
-    <ul>
+    <div class="kartu" id="misi">
+     <h3>Misi</h3>
+     <ul>
       <li>Menghasilkan produk berkualitas</li>
       <li>Memberdayakan penjahit lokal</li>
       <li>Memberikan pelayanan cepat dan amanah</li>
-    </ul>
-    <h3>Profil Pemilik</h3>
-    <p>PT Vandra Garment dipimpin oleh Nadya Nova Sahanaya sebagai Direktur Utama. Beliau memimpin perusahaan dengan komitmen pada kualitas jahitan, pelayanan cepat, dan amanah.</p>
-    <h3>Profil Perusahaan</h3>
-    <p>PT Vandra Garment adalah perusahaan garment yang memproduksi kaos, kemeja, hoodie dan seragam dengan kualitas terbaik. Keunggulan kami: jahitan detail, rapi dan presisi, menggunakan kain pilihan yang nyaman, awet dan ramah di kulit, harga kompetitif dengan pengerjaan tepat waktu sesuai perjanjian, dan desain dapat disesuaikan sesuai kebutuhan dan identitas brand Anda.</p>
-  </section>
-  <section id="produk">
-    <h2>Produk</h2>
-    <div class="grid">
-      <div class="card">
-        <img src="https://placehold.co/600x400?text=Kaos+Vandra" alt="Kaos">
-        <h3>Kaos</h3>
-        <p><strong>Spesifikasi:</strong> Bahan katun pilihan, nyaman, jahitan rapi dan presisi, bisa custom desain.</p>
-        <p class="price">Harga: Rp 50.000</p>
-      </div>
-      <div class="card">
-        <img src="https://placehold.co/600x400?text=Kemeja+Vandra" alt="Kemeja">
-        <h3>Kemeja</h3>
-        <p><strong>Spesifikasi:</strong> Bahan berkualitas, nyaman dipakai, jahitan detail rapi, bisa custom desain.</p>
-        <p class="price">Harga: Rp 120.000</p>
-      </div>
+     </ul>
     </div>
-  </section>
-  <section id="promo" class="promo">
-    <div class="promo-inner">
-      <h2>Paket Promo</h2>
-      <p>Promo akan segera hadir</p>
+    <div class="kartu" id="pemilik">
+     <h3>Profil Pemilik</h3>
+     <p><strong>Nadya Nova Sahanaya</strong><br>Direktur Utama</p>
+     <p style="margin-top:8px">Nadya Nova Sahanaya memimpin PT Vandra Garment dengan komitmen pada mutu produk dan pemberdayaan penjahit lokal. Beliau menargetkan Vandra Garment menjadi perusahaan garment yang terpercaya dan mampu bersaing di pasar global.</p>
     </div>
-  </section>
-  <section id="news">
-    <h2>News</h2>
-    <div class="news-item">
-      <h3>PT Vandra Garment Hadirkan Layanan Custom Desain</h3>
-      <p>PT Vandra Garment kini melayani pemesanan kaos, kemeja, hoodie dan seragam dengan desain custom sesuai kebutuhan dan identitas brand pelanggan. Dengan jahitan rapi dan bahan berkualitas, kami siap mengerjakan pesanan dengan harga bersaing dan tepat waktu.</p>
+    <div class="kartu" id="perusahaan">
+     <h3>Profil Perusahaan</h3>
+     <p>PT Vandra Garment adalah perusahaan garment yang memproduksi kaos, kemeja, hoodie dan seragam dengan kualitas terbaik.</p>
+     <p style="margin-top:8px">Berlokasi di Cengkareng, Jakarta Barat, kami melayani pesanan perorangan, komunitas, instansi, dan brand lokal. Pesanan dapat dibuat sesuai desain Anda, dengan pengerjaan tepat waktu sesuai perjanjian.</p>
     </div>
-  </section>
-  <section id="contact">
-    <h2>Contact Us</h2>
-    <p>Jl. Raya Kresek No.15 A-B, RT.1/RW.12, Duri Kosambi, Kecamatan Cengkareng, Kota Jakarta Barat 11750 | Telp: (021) 29405778 | Email: Sahanayanova@gmail.com | Website: www.gemilangjaya.com</p>
-    <br>
-    <form id="formKontak">
-      <input type="text" id="nama" placeholder="Nama lengkap" required>
-      <input type="email" id="email" placeholder="Email" required>
-      <textarea id="pesanUser" rows="4" placeholder="Tulis pesanmu" required></textarea>
-      <button type="submit">Kirim</button>
+   </div>
+   <div class="unggulan">
+    <div><strong>Kualitas Jahitan Rapi &amp; Presisi</strong>Jahitan detail, rapi, dan memenuhi standar mutu tinggi.</div>
+    <div><strong>Bahan Berkualitas &amp; Nyaman</strong>Kain pilihan yang nyaman, awet, dan ramah di kulit.</div>
+    <div><strong>Harga Bersaing &amp; Tepat Waktu</strong>Harga kompetitif dengan pengerjaan tepat waktu sesuai perjanjian.</div>
+    <div><strong>Bisa Custom Desain</strong>Desain dapat disesuaikan dengan kebutuhan dan identitas brand Anda.</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PRODUK -->
+ <section id="produk">
+  <div class="wrap">
+   <h2 class="judul">Produk</h2>
+   <div class="garis"></div>
+   <div class="grid g2 produk">
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi kaos polos"><rect width="600" height="400" fill="#e3eee8"/><ellipse cx="300" cy="372" rx="130" ry="12" fill="#000" opacity=".12"/><g transform="translate(150 55) scale(1.5)" stroke-linejoin="round" stroke-width="2"><path d="M70 20 L40 35 L10 70 L35 90 L50 78 L50 180 L150 180 L150 78 L165 90 L190 70 L160 35 L130 20 Q100 40 70 20 Z" fill="#1f6b45" stroke="#14452d"/><path d="M70 20 Q100 40 130 20" fill="none" stroke="#14452d" stroke-width="5"/><text x="100" y="95" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Arial">VG</text></g></svg>
+     <div class="isi">
+      <h3>Kaos Polos Cotton Combed 30s</h3>
+      <ul>
+       <li>Bahan: cotton combed 30s, lembut dan menyerap keringat</li>
+       <li>Ukuran: S, M, L, XL, XXL</li>
+       <li>Sablon atau bordir sesuai desain Anda</li>
+      </ul>
+      <p class="warna-wrap"><strong>Pilihan warna:</strong><br><span class="warna"><i style="background:#111"></i>Hitam</span><span class="warna"><i style="background:#fff"></i>Putih</span><span class="warna"><i style="background:#1f6b45"></i>Hijau</span><span class="warna"><i style="background:#1b2a4a"></i>Navy</span><span class="warna"><i style="background:#9aa3a0"></i>Abu</span></p>
+      <p class="harga">Mulai Rp65.000 / pcs (min. 24 pcs)</p>
+     </div>
+    </article>
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi jersey"><rect width="600" height="400" fill="#e3eee8"/><ellipse cx="300" cy="372" rx="130" ry="12" fill="#000" opacity=".12"/><g transform="translate(150 55) scale(1.5)" stroke-linejoin="round" stroke-width="2"><path d="M70 20 L40 35 L10 70 L35 90 L50 78 L50 180 L150 180 L150 78 L165 90 L190 70 L160 35 L130 20 L100 46 Z" fill="#c0392b" stroke="#7d2318"/><path d="M70 20 L100 46 L130 20" fill="none" stroke="#fff" stroke-width="5"/><path d="M50 78 L50 180 M150 78 L150 180" stroke="#fff" stroke-width="8"/><text x="100" y="125" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Arial">10</text><text x="100" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Arial">VANDRA</text></g></svg>
+     <div class="isi">
+      <h3>Jersey Dry-Fit</h3>
+      <ul>
+       <li>Bahan: dry-fit microfiber, ringan dan cepat kering</li>
+       <li>Ukuran: S, M, L, XL, XXL</li>
+       <li>Printing full color, nama dan nomor punggung</li>
+      </ul>
+      <p class="warna-wrap"><strong>Pilihan warna:</strong><br><span class="warna"><i style="background:#c0392b"></i>Merah</span><span class="warna"><i style="background:#2456a6"></i>Biru</span><span class="warna"><i style="background:#1f6b45"></i>Hijau</span><span class="warna"><i style="background:#f2b84b"></i>Kuning</span><span class="warna"><i style="background:#111"></i>Hitam</span></p>
+      <p class="harga">Mulai Rp95.000 / pcs (min. 12 pcs)</p>
+     </div>
+    </article>
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi jaket hoodie"><rect width="600" height="400" fill="#e3eee8"/><ellipse cx="300" cy="372" rx="130" ry="12" fill="#000" opacity=".12"/><g transform="translate(150 55) scale(1.5)" stroke-linejoin="round" stroke-width="2"><path d="M60 32 L25 50 L12 150 L40 156 L50 92 L50 182 L150 182 L150 92 L160 156 L188 150 L175 50 L140 32 Q100 58 60 32 Z" fill="#1b2a4a" stroke="#0d1628"/><path d="M62 34 Q100 -8 138 34 Q100 60 62 34 Z" fill="#26396a" stroke="#0d1628"/><path d="M100 56 L100 182" stroke="#9aa3a0" stroke-width="3"/><path d="M68 130 L88 150 L88 178 M132 130 L112 150 L112 178" fill="none" stroke="#0d1628" stroke-width="2"/><text x="125" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Arial">VG</text></g></svg>
+     <div class="isi">
+      <h3>Jaket Hoodie Fleece</h3>
+      <ul>
+       <li>Bahan: fleece tebal, hangat dan nyaman</li>
+       <li>Ukuran: S, M, L, XL, XXL</li>
+       <li>Resleting, saku, dan bordir logo</li>
+      </ul>
+      <p class="warna-wrap"><strong>Pilihan warna:</strong><br><span class="warna"><i style="background:#111"></i>Hitam</span><span class="warna"><i style="background:#1b2a4a"></i>Navy</span><span class="warna"><i style="background:#4b5d3a"></i>Hijau Army</span><span class="warna"><i style="background:#9aa3a0"></i>Abu</span></p>
+      <p class="harga">Mulai Rp185.000 / pcs (min. 12 pcs)</p>
+     </div>
+    </article>
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi seragam kerja"><rect width="600" height="400" fill="#e3eee8"/><ellipse cx="300" cy="372" rx="130" ry="12" fill="#000" opacity=".12"/><g transform="translate(150 55) scale(1.5)" stroke-linejoin="round" stroke-width="2"><path d="M70 20 L40 35 L10 70 L35 90 L50 78 L50 180 L150 180 L150 78 L165 90 L190 70 L160 35 L130 20 L100 42 Z" fill="#9ec5e8" stroke="#5b86ad"/><path d="M70 20 L100 42 L84 58 L60 32 Z M130 20 L100 42 L116 58 L140 32 Z" fill="#fff" stroke="#5b86ad"/><path d="M100 42 L100 180" stroke="#5b86ad"/><g fill="#fff" stroke="#5b86ad" stroke-width="1.5"><circle cx="100" cy="75" r="3"/><circle cx="100" cy="105" r="3"/><circle cx="100" cy="135" r="3"/><circle cx="100" cy="162" r="3"/></g><rect x="116" y="76" width="24" height="26" fill="none" stroke="#5b86ad"/><text x="128" y="92" text-anchor="middle" font-size="8" font-weight="700" fill="#1f6b45" font-family="Arial">VG</text></g></svg>
+     <div class="isi">
+      <h3>Seragam Kerja (Kemeja)</h3>
+      <ul>
+       <li>Bahan: katun twill, adem dan tidak mudah kusut</li>
+       <li>Ukuran: S, M, L, XL, XXL</li>
+       <li>Bordir logo perusahaan tersedia</li>
+      </ul>
+      <p class="warna-wrap"><strong>Pilihan warna:</strong><br><span class="warna"><i style="background:#fff"></i>Putih</span><span class="warna"><i style="background:#9ec5e8"></i>Biru Muda</span><span class="warna"><i style="background:#1f6b45"></i>Hijau</span><span class="warna"><i style="background:#c8b48a"></i>Khaki</span></p>
+      <p class="harga">Mulai Rp135.000 / pcs (min. 24 pcs)</p>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- PROMO -->
+ <section id="promo">
+  <div class="wrap">
+   <h2 class="judul">Promo</h2>
+   <div class="garis"></div>
+   <div id="promoList"></div>
+  </div>
+ </section>
+
+ <!-- NEWS -->
+ <section id="news">
+  <div class="wrap">
+   <h2 class="judul">News</h2>
+   <div class="garis"></div>
+   <div class="grid g3 news">
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi seragam instansi" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="400" fill="#e6f2ec"/>
+<rect x="60" y="85" width="480" height="8" rx="4" fill="#5b6b63"/>
+<rect x="70" y="85" width="8" height="270" fill="#5b6b63"/><rect x="522" y="85" width="8" height="270" fill="#5b6b63"/>
+<g transform="translate(90,95)"><path d="M0 40L40 25L60 40L80 25L120 40L135 80L108 95L100 85V190H20V85L12 95L-15 80Z" fill="#1f6b45" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linejoin="round"/><path d="M40 25L60 45L80 25L60 38Z" fill="#14452d"/></g><g transform="translate(240,95)"><path d="M0 40L40 25L60 40L80 25L120 40L135 80L108 95L100 85V190H20V85L12 95L-15 80Z" fill="#9ec5e8" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linejoin="round"/><path d="M40 25L60 45L80 25L60 38Z" fill="#fff"/></g><g transform="translate(390,95)"><path d="M0 40L40 25L60 40L80 25L120 40L135 80L108 95L100 85V190H20V85L12 95L-15 80Z" fill="#fff" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linejoin="round"/><path d="M40 25L60 45L80 25L60 38Z" fill="#c9d6cf"/></g>
+<ellipse cx="300" cy="360" rx="230" ry="10" fill="#000" opacity=".08"/></svg>
+     <div class="isi"><h3>Vandra Garment Terima Pesanan Seragam Instansi</h3><p>Kami membuka pemesanan seragam untuk sekolah, kantor, dan komunitas dengan pilihan bahan nyaman serta bordir logo yang rapi.</p></div>
+    </article>
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi bahan kaos" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="400" fill="#f1f6f3"/>
+<ellipse cx="300" cy="352" rx="210" ry="12" fill="#000" opacity=".1"/>
+<g stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linejoin="round">
+<rect x="90" y="250" width="420" height="80" rx="40" fill="#1f6b45"/><ellipse cx="490" cy="290" rx="20" ry="40" fill="#14452d"/>
+<rect x="130" y="170" width="340" height="80" rx="40" fill="#9ec5e8"/><ellipse cx="450" cy="210" rx="20" ry="40" fill="#6f9cc4"/>
+<rect x="170" y="90" width="260" height="80" rx="40" fill="#fff"/><ellipse cx="410" cy="130" rx="20" ry="40" fill="#c9d6cf"/>
+</g>
+<circle cx="110" cy="290" r="14" fill="#fff" opacity=".6"/><circle cx="150" cy="210" r="14" fill="#fff" opacity=".6"/><circle cx="190" cy="130" r="14" fill="#c9d6cf"/>
+</svg>
+     <div class="isi"><h3>Tips Memilih Bahan Kaos yang Nyaman</h3><p>Cotton combed 30s cocok dipakai harian karena lembut dan menyerap keringat. Pilih bahan sesuai kebutuhan dan cuaca.</p></div>
+    </article>
+    <article class="kartu">
+     <svg class="foto" viewBox="0 0 600 400" role="img" aria-label="Ilustrasi mesin jahit" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="400" fill="#e8f0ec"/>
+<ellipse cx="300" cy="352" rx="200" ry="12" fill="#000" opacity=".1"/>
+<g stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-linejoin="round">
+<rect x="110" y="290" width="380" height="40" rx="8" fill="#5b6b63"/>
+<path d="M140 290V150Q140 110 190 110H420Q470 110 470 150V290H410V190H190V290Z" fill="#eceff1"/>
+<rect x="400" y="110" width="12" height="150" fill="#cfd8d3"/>
+<rect x="388" y="250" width="36" height="30" rx="4" fill="#5b6b63"/>
+<rect x="404" y="280" width="4" height="26" fill="#333"/>
+<rect x="215" y="70" width="40" height="40" rx="6" fill="#1f6b45"/><rect x="223" y="62" width="24" height="10" fill="#14452d"/>
+<path d="M120 306H300L370 300H480V306Z" fill="#1f6b45"/>
+</g>
+<circle cx="170" cy="235" r="26" fill="#1f6b45" opacity=".9"/><circle cx="170" cy="235" r="10" fill="#fff"/>
+<path d="M235 70Q300 20 380 130" stroke="#1f6b45" stroke-width="3" fill="none"/>
+</svg>
+     <div class="isi"><h3>Memberdayakan Penjahit Lokal Bersama Kami</h3><p>Salah satu misi kami adalah memberdayakan penjahit lokal agar bisa berkarya dan menghasilkan produk berkualitas.</p></div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- CONTACT -->
+ <section id="contact">
+  <div class="wrap">
+   <h2 class="judul">Contact Us</h2>
+   <div class="garis"></div>
+   <div class="grid g2">
+    <form id="formKontak" novalidate>
+     <label for="nama">Nama</label>
+     <input type="text" id="nama" name="nama" autocomplete="name">
+     <div class="err" id="errNama"></div>
+
+     <label for="email">Email</label>
+     <input type="email" id="email" name="email" autocomplete="email">
+     <div class="err" id="errEmail"></div>
+
+     <label for="pesan">Pesan</label>
+     <textarea id="pesan" name="pesan" rows="5"></textarea>
+     <div class="err" id="errPesan"></div>
+
+     <button type="submit" class="btn solid">Kirim Pesan</button>
+     <div class="sukses" id="sukses" role="status">Terima kasih! Pesan Anda berhasil dikirim. Kami akan segera menghubungi Anda.</div>
     </form>
-    <p id="pesan"></p>
-  </section>
-  <footer>&copy; 2026 PT Vandra Garment</footer>
-  <script>
-    document.getElementById('formKontak').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const nama = document.getElementById('nama').value.trim();
-      document.getElementById('pesan').textContent = 'Terima kasih, ' + nama + '! Pesanmu sudah kami terima.';
-      this.reset();
-    });
-  </script>
+    <div class="kartu kontak-info">
+     <h3>Informasi Kontak</h3>
+     <p><strong>Telepon:</strong> (021) 29405778</p>
+     <p><strong>Website:</strong> www.gemilangjaya.com</p>
+     <p><strong>Email:</strong> Sahanayanova@gmail.com</p>
+     <p><strong>Alamat:</strong> Jl. Raya Kresek No.15 A-B, RT.1/RW.12, Duri Kosambi, Kecamatan Cengkareng, Kota Jakarta Barat 11750</p>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">&copy; <span id="tahun"></span> PT Vandra Garment. Semua hak dilindungi.</div>
+</footer>
+
+<script>
+// Tahun footer
+document.getElementById('tahun').textContent = new Date().getFullYear();
+
+// Menu mobile
+var burger = document.getElementById('burger');
+var menu = document.getElementById('menu');
+burger.addEventListener('click', function(){
+  var buka = menu.classList.toggle('buka');
+  burger.setAttribute('aria-expanded', buka);
+});
+document.querySelectorAll('.dd > button').forEach(function(b){
+  b.addEventListener('click', function(){ b.parentElement.classList.toggle('buka'); });
+});
+document.querySelectorAll('.menu a').forEach(function(a){
+  a.addEventListener('click', function(){
+    menu.classList.remove('buka');
+    burger.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.dd').forEach(function(d){ d.classList.remove('buka'); });
+  });
+});
+
+// Promo: isi array ini jika ada data promo. Contoh:
+// {judul:"Paket Seragam", deskripsi:"...", harga:"..."}
+var dataPromo = [
+  {judul:"Paket Seragam Komunitas", deskripsi:"Diskon 10% untuk pemesanan minimal 50 pcs seragam.", harga:"Hemat 10%"},
+  {judul:"Paket Kaos Event", deskripsi:"Gratis sablon 1 warna untuk pemesanan minimal 100 kaos.", harga:"Gratis sablon"},
+  {judul:"Paket Starter Brand", deskripsi:"Gratis konsultasi dan mockup desain untuk brand baru.", harga:"Gratis mockup"}
+];
+var promoList = document.getElementById('promoList');
+if (dataPromo.length === 0) {
+  promoList.innerHTML = '<div class="promo-kosong"><p>Promo akan segera hadir</p></div>';
+} else {
+  var html = '<div class="grid g3">';
+  dataPromo.forEach(function(p){
+    html += '<div class="kartu"><h3>' + p.judul + '</h3><p>' + p.deskripsi + '</p><p class="harga">' + p.harga + '</p></div>';
+  });
+  promoList.innerHTML = html + '</div>';
+}
+
+// Validasi form kontak
+var form = document.getElementById('formKontak');
+function setErr(idInput, idErr, pesan){
+  document.getElementById(idErr).textContent = pesan;
+  document.getElementById(idInput).classList.toggle('salah', !!pesan);
+  return !pesan;
+}
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var nama = document.getElementById('nama').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var pesan = document.getElementById('pesan').value.trim();
+  var polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  var ok1 = setErr('nama','errNama', nama.length < 3 ? 'Nama minimal 3 karakter.' : '');
+  var ok2 = setErr('email','errEmail', !polaEmail.test(email) ? 'Masukkan alamat email yang valid.' : '');
+  var ok3 = setErr('pesan','errPesan', pesan.length < 10 ? 'Pesan minimal 10 karakter.' : '');
+
+  var sukses = document.getElementById('sukses');
+  if (ok1 && ok2 && ok3) {
+    sukses.style.display = 'block';
+    form.reset();
+  } else {
+    sukses.style.display = 'none';
+  }
+});
+</script>
 </body>
 </html>
